@@ -1,6 +1,5 @@
-# Only needed locally, when you change the photo (the daily workflow uses the Python standard library only)
-pillow
-numpy
-opencv-python
-rembg
-onnxruntime
+requests>=2.31
+beautifulsoup4>=4.12
+fonttools>=4.50
+brotli>=1.1
+pillow>=10.0

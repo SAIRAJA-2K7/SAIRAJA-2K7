@@ -1,30 +1,44 @@
 name: Update profile art
+
+# Refreshes the contribution graph and live stat cards once a day,
+# on every push to main, and on demand from the Actions tab.
+
 "on":
   schedule:
-    - cron: "17 6 * * *"      # daily, ~06:17 UTC
+    - cron: "17 6 * * *"
   workflow_dispatch: {}
   push:
     branches: [main]
-    paths: ["scripts/make_heatmap.py", ".github/workflows/update-profile-art.yml"]
 
 permissions:
   contents: write
 
 jobs:
-  heatmap:
+  render:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
-        with: {python-version: "3.12"}
-      - name: Render heatmap from real contributions
-        run: python scripts/make_heatmap.py
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r scripts/requirements.txt
+
+      - name: Build fonts
+        run: bash scripts/build_fonts.sh
+
+      - name: Fetch contribution data
+        run: python scripts/fetch_contributions.py
         env:
-          GH_USER: ${{ github.repository_owner }}
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}   # swap for a PAT secret (read:user) to include private contributions
-      - name: Commit if changed
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add contrib-heatmap.svg
-          git diff --staged --quiet || (git commit -m "chore: refresh contribution graph [skip ci]" && git push)
+          GH_PROFILE_USER: SAIRAJA-2K7
+
+      - name: Render cards
+        run: python scripts/render_cards.py
+
+      - name: Commit refreshed cards
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "chore: refresh profile cards [skip ci]"
+          file_pattern: "data/contributions.json cards/*.svg"
