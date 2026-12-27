@@ -1,17 +1,17 @@
 {
  "user": "SAIRAJA-2K7",
- "generated": "2026-12-26T13:01:34Z",
- "total": 626,
- "active_days": 77,
- "current_streak": 11,
- "longest_streak": 11,
+ "generated": "2026-12-27T13:16:00Z",
+ "total": 623,
+ "active_days": 75,
+ "current_streak": 12,
+ "longest_streak": 12,
  "busiest": {
   "date": "2026-06-27",
   "count": 188,
   "level": 4
  },
  "months": {
-  "2025-12": 4,
+  "2025-12": 0,
   "2026-01": 1,
   "2026-02": 6,
   "2026-03": 32,
@@ -23,44 +23,9 @@
   "2026-09": 6,
   "2026-10": 64,
   "2026-11": 3,
-  "2026-12": 57
+  "2026-12": 58
  },
  "days": [
-  {
-   "date": "2025-12-21",
-   "count": 0,
-   "level": 0
-  },
-  {
-   "date": "2025-12-22",
-   "count": 2,
-   "level": 1
-  },
-  {
-   "date": "2025-12-23",
-   "count": 1,
-   "level": 1
-  },
-  {
-   "date": "2025-12-24",
-   "count": 1,
-   "level": 1
-  },
-  {
-   "date": "2025-12-25",
-   "count": 0,
-   "level": 0
-  },
-  {
-   "date": "2025-12-26",
-   "count": 0,
-   "level": 0
-  },
-  {
-   "date": "2025-12-27",
-   "count": 0,
-   "level": 0
-  },
   {
    "date": "2025-12-28",
    "count": 0,
@@ -1878,6 +1843,11 @@
   },
   {
    "date": "2026-12-26",
+   "count": 1,
+   "level": 1
+  },
+  {
+   "date": "2026-12-27",
    "count": 0,
    "level": 0
   }
